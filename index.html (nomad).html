@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomad GPT - Толық Интерактивті Сайт</title>
+    <style>
+        /* 1. ЖАЛПЫ СТИЛЬДЕР */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { scroll-behavior: smooth; overflow-x: hidden; background-color: #f4f7f7; }
+
+        /* 2. 1-БЕТ: ТІРКЕЛУ БӨЛІМІ (Қою-жасыл) */
+        .page-1 {
+            background-color: #1a3a3a; color: white; text-align: center;
+            padding: 100px 20px; min-height: 90vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .logo-circle {
+            width: 60px; height: 60px; background: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 25px; color: #1a3a3a; font-size: 28px;
+        }
+        .page-1 h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .page-1 p { max-width: 650px; margin-bottom: 40px; opacity: 0.9; line-height: 1.6; }
+
+        .input-group { 
+            display: inline-flex; background: white; border-radius: 4px; 
+            overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+        }
+        .input-group input { border: none; padding: 18px 25px; width: 350px; outline: none; font-size: 16px; }
+        .input-group button { 
+            background-color: #f28b62; border: none; padding: 0 35px; 
+            color: white; font-weight: bold; cursor: pointer; transition: 0.3s; 
+        }
+        .input-group button:hover { background-color: #e57a50; }
+
+        /* 3. 2-БЕТ: NOMAD GPT (Riyadh фоны) */
+        .page-2 {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://cdn.britannica.com/39/95539-050-CE0F264B/landscape-Riyadh-Saudi-Arabia.jpg') center/cover no-repeat;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .hero-box { 
+            background-color: rgba(162, 210, 204, 0.8); width: 70%; height: 45%; 
+            display: flex; justify-content: center; align-items: center; 
+            backdrop-filter: blur(8px); border-radius: 8px;
+        }
+        .hero-box h1 { font-size: 5rem; letter-spacing: 20px; font-weight: 900; color: #1a2a2d; }
+
+        /* 4. 3-БЕТ: ТУРАЛЫ (Ноутбук пен телефон) */
+        .page-3 { padding: 100px 10%; background: white; display: flex; flex-direction: column; align-items: center; }
+        .mockup-container { position: relative; width: 100%; max-width: 800px; margin-bottom: 60px; }
+        .laptop-img { width: 100%; filter: drop-shadow(0 20px 50px rgba(0,0,0,0.1)); }
+        .phone-img { position: absolute; right: -5%; bottom: -30px; width: 22%; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.3)); }
+        .about-text { max-width: 750px; text-align: left; }
+        .about-text h2 { font-size: 3rem; font-weight: 900; margin-bottom: 20px; color: #1a3a3a; }
+        .black-btn { background: #000; color: #fff; padding: 16px 50px; border: none; cursor: pointer; font-weight: bold; border-radius: 4px; }
+
+        /* 5. 4-БЕТ: КАРТОЧКАЛАР (Тиімділігі) */
+        .page-4 { padding: 100px 5%; text-align: center; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 50px auto; }
+        .card { 
+            background: white; border-radius: 12px; overflow: hidden; 
+            cursor: pointer; transition: 0.3s; border: 1px solid #eee; text-align: left; 
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-body { padding: 25px; }
+
+        /* 6. МОДАЛЬДІ ТЕРЕЗЕ */
+        .modal {
+            display: none; position: fixed; z-index: 9999; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: white; margin: 10% auto; padding: 40px;
+            border-radius: 15px; width: 90%; max-width: 500px; text-align: center;
+            position: relative; animation: zoomIn 0.3s ease;
+        }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close { position: absolute; right: 20px; top: 15px; font-size: 30px; cursor: pointer; color: #aaa; }
+        .close:hover { color: black; }
+
+        /* 7. FOOTER */
+        footer { 
+            display: flex; justify-content: space-around; padding: 60px 10%; 
+            background: white; border-top: 1px solid #eee; font-size: 14px; 
+        }
+        .footer-col h4 { margin-bottom: 20px; color: #333; text-transform: uppercase; }
+        .footer-col p { color: #888; margin: 8px 0; }
+    </style>
+</head>
+<body>
+
+    <section class="page-1">
+        <div class="logo-circle">🕊️</div>
+        <h1>Әлемді зертте: Nomad GPTмен</h1>
+        <p>Nomad GPT көмегімен саяхаттың болашағын сезініңіз. Сапарыңызды жоспарлауды жеңілдететін интеллектуалды жүйе.</p>
+        <div class="input-group">
+            <input type="email" id="emailInput" placeholder="Email поштаңызды жазыңыз">
+            <button id="regBtn">қазір көру</button>
+        </div>
+    </section>
+
+    <section class="page-2" id="section2">
+        <div class="hero-box"><h1>NOMAD GPT</h1></div>
+    </section>
+
+    <section class="page-3">
+        <div class="mockup-container">
+            <img src="https://i.imgur.com/8mYv6yS.png" class="laptop-img" alt="Laptop">
+            <img src="https://i.imgur.com/S6R6zP6.png" class="phone-img" alt="Phone">
+        </div>
+        <div class="about-text">
+            <h2>Nomad gpt туралы:</h2>
+            <p>Nomad GPT – цифрлық көшпенділерге қашықтан жұмыс істеу мен шетелде өмір сүруге қолайлы орындарды таңдауға көмектесетін жасанды интеллект.</p>
+            <button class="black-btn">көмек</button>
+        </div>
+    </section>
+
+    <section class="page-4">
+        <h2>Nomad GPT тиімділігі</h2>
+        <div class="cards">
+            <div class="card" onclick="openModal('smartphone')">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500">
+                <div class="card-body"><h3>Смартфон</h3><p>Толығырақ білу үшін басыңыз...</p></div>
+            </div>
+            <div class="card" onclick="openModal('laptop')">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500">
+                <div class="card-body"><h3>Ноутбук</h3><p>Толығырақ білу үшін басыңыз...</p></div>
+            </div>
+            <div class="card" onclick="openModal('tablet')">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500">
+                <div class="card-body"><h3>Планшет</h3><p>Толығырақ білу үшін басыңыз...</p></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            <p id="modalDesc" style="line-height: 1.6; color: #444; font-size: 1.1rem;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-col"><h4>Ақпараттар</h4><p>Басты Бет</p><p>Мәлімет</p></div>
+        <div class="footer-col"><h4>Қосымшалар</h4><p>Instagram</p><p>YouTube</p></div>
+        <div class="footer-col"><h4>Байланыс</h4><p>Almaty, Shevchenko 97</p><p>+7 708 816 32 73</p></div>
+    </footer>
+
+    <script>
+        // 1. Тіркелу және Сырғу логикасы
+        document.getElementById('regBtn').addEventListener('click', function() {
+            const email = document.getElementById('emailInput').value;
+            const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!pattern.test(email)) {
+                alert("Өтініш, дұрыс email мекенжайын жазыңыз!");
+            } else {
+                alert("Құттықтаймыз! " + email + " сәтті тіркелді.");
+                document.getElementById('section2').scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('emailInput').value = "";
+            }
+        });
+
+        // 2. Мәліметтер терезесі логикасы
+        const info = {
+            smartphone: {
+                title: "Смартфон мүмкіндіктері",
+                desc: "Nomad GPT мобильді нұсқасы сізге жолда жүргенде тез арада кафелерді, коворкингтерді және интернет жылдамдығы жақсы орындарды табуға көмектеседі."
+            },
+            laptop: {
+                title: "Ноутбук: Толық жұмыс",
+                desc: "Ноутбук арқылы Nomad GPT-дің толық аналитикалық мүмкіндіктерін пайдалана аласыз. Визалық талаптарды салыстыру және салық жеңілдіктерін есептеу осында қолжетімді."
+            },
+            tablet: {
+                title: "Планшет: Көруге ыңғайлы",
+                desc: "Планшетте сіз әлем картасын үлкейтіп көріп, келесі баратын еліңіздің климаты мен өмір сүру деңгейін визуалды түрде бақылай аласыз."
+            }
+        };
+
+        function openModal(type) {
+            document.getElementById('modalTitle').innerText = info[type].title;
+            document.getElementById('modalDesc').innerText = info[type].desc;
+            document.getElementById('infoModal').style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('infoModal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
